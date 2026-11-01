@@ -177,8 +177,8 @@ export default function SponsorEmailVerificationPage() {
             </p>
             <p className="text-sm">
               {result.emailDelivery?.status === "sent"
-                ? "Transfer instructions were sent to your email."
-                : "We could not confirm delivery of your transfer instructions. Please contact the organization before sending funds."}
+                ? "Payment instructions were sent to your email. Your pledge remains pending until our team approves the ACH payment."
+                : "We could not confirm delivery of your payment instructions. Please contact the organization before sending payment details."}
             </p>
           </div>
         ) : null}

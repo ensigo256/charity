@@ -98,8 +98,8 @@ export default function Step4PaymentMethod({
         className="bg-background rounded-2xl border border-border bg-background/50 p-4"
       >
         <p className="text-xs text-muted-foreground">
-          Stripe uses secure online checkout. ACH is a manual bank transfer;
-          instructions are emailed after you submit your pledge.
+          Stripe uses secure online checkout. ACH is a manual bank transfer.
+          Instructions for contacting the organization are emailed after your pledge is submitted.
         </p>
       </motion.div>
     </motion.div>

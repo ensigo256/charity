@@ -471,7 +471,7 @@ className="bg-background"                       id={`publicSponsor-${field}`}
                 <p className="text-sm text-muted-foreground">
                   {form.paymentMethod === "stripe"
                   ? "Stripe checkout is a one-time payment. This cadence sets when future reminders are sent; it does not create automatic recurring charges."
-                    : "You will initiate a USD transfer from your bank. This form does not collect bank account credentials or record a payment as received."}
+                    : "You will receive email instructions for contacting the organization. The pledge remains pending until staff review and approve the ACH payment."}
                 </p>
               </div>
             </section>
