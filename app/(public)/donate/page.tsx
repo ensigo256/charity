@@ -42,12 +42,16 @@ function matchesAgeRange(profile: SponsorshipProfile, selectedAgeGroup: (typeof 
 }
 
 export default function SponsorBrowsePage() {
-  const { data: Profiles, isLoading, error } = useQuery<SponsorshipProfile[]>({
+  const { data: Profiles, isLoading, isFetching, error } = useQuery<SponsorshipProfile[]>({
     queryKey: ["children", "public", "profiles"],
+    refetchOnMount: "always",
     refetchInterval: 10_000,
+    staleTime: 0,
   });
 
   const profiles = Profiles ?? [];
+  const isProfilesLoading =
+    isLoading || (isFetching && profiles.length === 0);
 
   const [selectedAgeGroup, setSelectedAgeGroup] =
     useState<(typeof ageGroups)[number]>("All");
@@ -179,7 +183,7 @@ export default function SponsorBrowsePage() {
                   <p className="text-sm uppercase tracking-[0.24em] text-white/70">
                     Children listed
                   </p>
-                  {isLoading ? (
+                  {isProfilesLoading ? (
                     <Skeleton className="mt-3 h-12 w-32 rounded-full bg-white/20" />
                   ) : (
                     <p className="mt-3 text-3xl font-bold text-white">
@@ -191,7 +195,7 @@ export default function SponsorBrowsePage() {
                   <p className="text-sm uppercase tracking-[0.24em] text-white/70">
                     Orphan & family support
                   </p>
-                  {isLoading ? (
+                  {isProfilesLoading ? (
                     <Skeleton className="mt-3 h-12 w-32 rounded-full bg-white/20" />
                   ) : (
                     <p className="mt-3 text-3xl font-bold text-white">
@@ -429,7 +433,7 @@ export default function SponsorBrowsePage() {
                   <p className="text-sm text-muted-foreground">
                     Total children
                   </p>
-                  {isLoading ? (
+                  {isProfilesLoading ? (
                     <Skeleton className="mt-2 h-10 w-24 rounded-full" />
                   ) : (
                     <p className="mt-2 text-3xl font-semibold text-foreground">
@@ -439,7 +443,7 @@ export default function SponsorBrowsePage() {
                 </div>
                 <div className="rounded-3xl border border-border bg-background p-5">
                   <p className="text-sm text-muted-foreground">Total orphans</p>
-                  {isLoading ? (
+                  {isProfilesLoading ? (
                     <Skeleton className="mt-2 h-10 w-24 rounded-full" />
                   ) : (
                     <p className="mt-2 text-3xl font-semibold text-foreground">
@@ -451,7 +455,7 @@ export default function SponsorBrowsePage() {
                   <p className="text-sm text-muted-foreground">
                     Single parent homes
                   </p>
-                  {isLoading ? (
+                  {isProfilesLoading ? (
                     <Skeleton className="mt-2 h-10 w-24 rounded-full" />
                   ) : (
                     <p className="mt-2 text-3xl font-semibold text-foreground">
@@ -490,7 +494,7 @@ export default function SponsorBrowsePage() {
               ref={profileListRef}
               className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
             >
-              {isLoading ? (
+              {isProfilesLoading ? (
                 Array.from({ length: 6 }).map((_, index) => (
                   <AnimatedElement key={`skeleton-${index}`} variant="scaleIn">
                     <Card className="rounded-4xl border border-border bg-card p-6">
@@ -532,7 +536,7 @@ export default function SponsorBrowsePage() {
               )}
             </AnimatedContainer>
 
-            {!isLoading && filteredProfiles.length > 0 ? (
+            {!isProfilesLoading && filteredProfiles.length > 0 ? (
               <div className="mt-8 flex flex-col gap-3 rounded-3xl border border-border bg-card p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
                 <p>
                   Page {currentPage} of {totalPages}
