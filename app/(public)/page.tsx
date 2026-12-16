@@ -27,7 +27,6 @@ import {
   PhoneCall,
   Send,
   Twitter,
-  
 } from "lucide-react";
 import Link from "next/link";
 import ScrollStack, { ScrollStackItem } from "@/lib/scrollStackJs";
@@ -53,7 +52,9 @@ const TIKTOK_URL = "https://www.tiktok.com/@ensigooflove256";
 export default function Home() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
-  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "success" | "error">("idle");
+  const [newsletterStatus, setNewsletterStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
   const [newsletterMessage, setNewsletterMessage] = useState("");
   const [posts, setPosts] = useState([]);
   const [events, setEvents] = useState([]);
@@ -68,13 +69,19 @@ export default function Home() {
   const { data: eventsData, isLoading: eventsLoading } = useQuery<any[]>({
     queryKey: ["events", "all"],
   });
-  const { data: stripePaymentSettings, isLoading: stripePaymentSettingsLoading } = useQuery<{
+  const {
+    data: stripePaymentSettings,
+    isLoading: stripePaymentSettingsLoading,
+  } = useQuery<{
     configured: boolean;
     paymentUrl: string;
   }>({
     queryKey: ["stripe-payment-link", "public"],
     queryFn: async () => {
-      const response = await apiRequest("GET", "/sponsors/settings/stripe-payment-link/public");
+      const response = await apiRequest(
+        "GET",
+        "/sponsors/settings/stripe-payment-link/public",
+      );
       return response.json();
     },
   });
@@ -144,7 +151,11 @@ export default function Home() {
       setNewsletterMessage(data.message || "Thank you for subscribing!");
     } catch (error) {
       setNewsletterStatus("error");
-      setNewsletterMessage(error instanceof Error ? error.message : "Unable to subscribe right now.");
+      setNewsletterMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to subscribe right now.",
+      );
     } finally {
       setNewsletterSubmitting(false);
     }
@@ -156,20 +167,33 @@ export default function Home() {
 
     try {
       setNewsletterSubmitting(true);
-      const response = await apiRequest("POST", "/newsletter/resend-verification", { email });
+      const response = await apiRequest(
+        "POST",
+        "/newsletter/resend-verification",
+        { email },
+      );
       const data = await response.json();
       setNewsletterStatus("success");
-      setNewsletterMessage(data.message || "A new verification email has been sent.");
+      setNewsletterMessage(
+        data.message || "A new verification email has been sent.",
+      );
     } catch (error) {
       setNewsletterStatus("error");
-      setNewsletterMessage(error instanceof Error ? error.message : "Unable to resend the verification email.");
+      setNewsletterMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to resend the verification email.",
+      );
     } finally {
       setNewsletterSubmitting(false);
     }
   };
 
   const socialMediaLinks = [
-    { icon: Facebook, url: "https://www.facebook.com/profile.php?id=61590070790632&sk=about" },
+    {
+      icon: Facebook,
+      url: "https://www.facebook.com/profile.php?id=61590070790632&sk=about",
+    },
     { icon: Twitter, url: "https://x.com/Ensigo_ya_Love" },
     { icon: TikTokIcon, url: TIKTOK_URL },
     // { icon: Instagram, url: "https://www.instagram.com/SeedsOfLove" },
@@ -187,20 +211,30 @@ export default function Home() {
       <Marquee className="bg-white gap-3 flex items-center justify-evenly">
         <a target="_blank" href="https://btm.ug/">
           <img
+            loading="lazy"
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGqs4wL9zZB2_C6S3uHd7HrmvHapPu3NeM8w&s"
             className="w-40   h-30 shadow-lg mr-5 border-r-2 border-l-2 border-green-800"
           />
         </a>
         <a target="_blank" href="https://faithlifeministries-ug.vercel.app/">
           <img
+            loading="lazy"
             src="https://res.cloudinary.com/ghost150/image/upload/v1761738140/FAITHLIFE_LOGO_z9xkpt.png"
             className="w-40   h-30 shadow-lg mr-5  border-green-800"
           />
         </a>
         <a target="_blank" href="#">
           <img
+            loading="lazy"
             src="https://pbs.twimg.com/profile_images/1818999907979538432/lQW2Lplg_400x400.jpg"
             className="w-40   h-30 shadow-lg mr-5  border-green-800"
+          />
+        </a>
+        <a target="_blank" href="https://www.tohimglobal.org">
+          <img
+            loading="lazy"
+            src="/to-him.png"
+            className="w-1/2   h-30 shadow-lg mr-5  border-green-800"
           />
         </a>
       </Marquee>
@@ -268,8 +302,8 @@ export default function Home() {
                 Simple donation
               </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Support a child or give to a program with a clear, safe, and easy
-                giving experience.
+                Support a child or give to a program with a clear, safe, and
+                easy giving experience.
               </p>
             </div>
           </div>
@@ -533,11 +567,15 @@ export default function Home() {
 
               <div className="space-y-4">
                 <p className="text-sm leading-6 text-muted-foreground">
-                  Choose your donation amount and enter your payment details on Stripe&apos;s secure checkout.
+                  Choose your donation amount and enter your payment details on
+                  Stripe&apos;s secure checkout.
                 </p>
                 <Button
                   type="button"
-                  disabled={stripePaymentSettingsLoading || !stripePaymentSettings?.configured}
+                  disabled={
+                    stripePaymentSettingsLoading ||
+                    !stripePaymentSettings?.configured
+                  }
                   onClick={() => {
                     const value = stripePaymentSettings?.paymentUrl;
                     if (!value) return;
@@ -545,9 +583,15 @@ export default function Home() {
                       const paymentUrl = new URL(value);
                       if (
                         paymentUrl.protocol !== "https:" ||
-                        !["buy.stripe.com", "donate.stripe.com"].includes(paymentUrl.hostname.toLowerCase())
-                      ) return;
-                      paymentUrl.searchParams.set("client_reference_id", `DONATION-${crypto.randomUUID()}`);
+                        !["buy.stripe.com", "donate.stripe.com"].includes(
+                          paymentUrl.hostname.toLowerCase(),
+                        )
+                      )
+                        return;
+                      paymentUrl.searchParams.set(
+                        "client_reference_id",
+                        `DONATION-${crypto.randomUUID()}`,
+                      );
                       window.location.assign(paymentUrl.toString());
                     } catch {
                       return;
@@ -561,12 +605,17 @@ export default function Home() {
                       ? "Donate Now"
                       : "Donation checkout unavailable"}
                 </Button>
-                {!stripePaymentSettingsLoading && !stripePaymentSettings?.configured ? (
+                {!stripePaymentSettingsLoading &&
+                !stripePaymentSettings?.configured ? (
                   <p className="text-xs text-muted-foreground leading-5">
-                    Online donations are temporarily unavailable. You can visit the{" "}
-                  <Link href="/donate" className="font-semibold text-primary underline underline-offset-2">
-                    donation page
-                  </Link>{" "}
+                    Online donations are temporarily unavailable. You can visit
+                    the{" "}
+                    <Link
+                      href="/donate"
+                      className="font-semibold text-primary underline underline-offset-2"
+                    >
+                      donation page
+                    </Link>{" "}
                     to explore child sponsorship.
                   </p>
                 ) : null}
@@ -839,9 +888,15 @@ export default function Home() {
                 href="/"
                 className="mb-5 flex cursor-pointer items-center gap-2 transition-colors"
               >
-                <img src="/logo.png" className="h-12 w-12" alt="Seeds of Love logo" />
+                <img
+                  src="/logo.png"
+                  className="h-12 w-12"
+                  alt="Seeds of Love logo"
+                />
                 <span className="hidden text-center sm:inline-block text-xm">
-                  <p className="text-lg font-extrabold text-primary">ENSIGO OF LOVE</p>
+                  <p className="text-lg font-extrabold text-primary">
+                    ENSIGO OF LOVE
+                  </p>
                   <p className="text-xs">We Rise By Lifting Others</p>
                 </span>
               </Link>
@@ -990,7 +1045,10 @@ export default function Home() {
             </div>
 
             <div className="mx-auto w-full max-w-xl">
-              <form onSubmit={handleNewsletterSubmit} className="flex w-full flex-col gap-3 rounded-full border border-white/20 bg-white/5 p-2 sm:flex-row">
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex w-full flex-col gap-3 rounded-full border border-white/20 bg-white/5 p-2 sm:flex-row"
+              >
                 <Input
                   type="email"
                   required
@@ -1010,7 +1068,9 @@ export default function Home() {
                 </Button>
               </form>
               {newsletterMessage && (
-                <p className={`mt-2 text-xs ${newsletterStatus === "success" ? "text-emerald-200" : "text-red-200"}`}>
+                <p
+                  className={`mt-2 text-xs ${newsletterStatus === "success" ? "text-emerald-200" : "text-red-200"}`}
+                >
                   {newsletterMessage}
                 </p>
               )}
@@ -1029,7 +1089,8 @@ export default function Home() {
 
           <div className="mt-6 flex flex-col items-center justify-center gap-3 text-center text-sm text-muted sm:flex-row sm:justify-between">
             <span>
-              &copy; {new Date().getFullYear()} Seeds of Love. All rights reserved.
+              &copy; {new Date().getFullYear()} Seeds of Love. All rights
+              reserved.
             </span>
           </div>
         </div>

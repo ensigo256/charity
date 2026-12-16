@@ -53,6 +53,7 @@ export function Hero() {
             className="absolute inset-0"
           >
             <img
+              loading="lazy"
               src={src}
               alt="Children learning in classroom"
               className="object-cover w-full h-full filter brightness-75"
@@ -76,7 +77,8 @@ export function Hero() {
                   style={{ fontFamily: "Quicksand" }}
                   className="text-3xl sm:text-4xl md:text-6xl lg:text-6xl xl:text-7xl font-bold text-white text-balance leading-tight drop-shadow-lg "
                 >
-                  {heroContent?.content.split(" - ")[0] || "Seeds of Love | Planting Hope & Opportunity"}
+                  {heroContent?.content.split(" - ")[0] ||
+                    "Seeds of Love | Planting Hope & Opportunity"}
                 </h1>
               </AnimatedElement>
 
@@ -84,7 +86,8 @@ export function Hero() {
                 style={{ fontFamily: "Quicksand" }}
                 className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-3xl mx-auto lg:mx-0 text-balance drop-shadow-md"
               >
-                {heroSubtitle?.content || "A charity and nonprofit organization in Uganda supporting orphans, vulnerable children, families, and communities through education, nutrition, care, and sustainable development."}
+                {heroSubtitle?.content ||
+                  "A charity and nonprofit organization in Uganda supporting orphans, vulnerable children, families, and communities through education, nutrition, care, and sustainable development."}
               </p>
             </div>
 
